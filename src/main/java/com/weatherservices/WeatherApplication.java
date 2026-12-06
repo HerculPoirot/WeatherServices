@@ -8,6 +8,8 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 @ConfigurationPropertiesScan
 public class WeatherApplication {
 // This class uses to run project
+    //Commit test 1- k1
+    //Commit ksts: k1
     //Commit test 1- 2
     //Commit owner: o1
     public static void main(String[] args) {
