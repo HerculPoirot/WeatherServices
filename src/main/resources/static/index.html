@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weather Timeframe</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛅</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+    <h1>⛅ Weather Timeframe</h1>
+    <div class="units" role="group" aria-label="Units">
+        <button type="button" data-units="metric" class="active">°C</button>
+        <button type="button" data-units="imperial">°F</button>
+    </div>
+</header>
+
+<main>
+    <form id="query" class="panel" autocomplete="off">
+        <div class="field location">
+            <label for="location-input">Location</label>
+            <div class="location-row">
+                <div class="search">
+                    <input id="location-input" type="search" placeholder="Search a city, e.g. Berlin" required>
+                    <ul id="suggestions" class="suggestions" hidden></ul>
+                </div>
+                <button type="button" id="geolocate" class="secondary" title="Use my current location">📍</button>
+                <button type="button" id="save-location" class="secondary" title="Save this location" disabled>☆</button>
+            </div>
+            <div id="saved" class="saved"></div>
+        </div>
+
+        <div class="dates">
+            <div class="field">
+                <label for="start">From</label>
+                <input id="start" type="date" required>
+            </div>
+            <div class="field">
+                <label for="end">To</label>
+                <input id="end" type="date" required>
+            </div>
+        </div>
+
+        <div class="presets" aria-label="Quick time frames">
+            <button type="button" data-preset="past30">Past 30 days</button>
+            <button type="button" data-preset="past7">Past 7 days</button>
+            <button type="button" data-preset="next7">Next 7 days</button>
+            <button type="button" data-preset="next14">Next 14 days</button>
+            <button type="button" data-preset="month">This month</button>
+            <button type="button" data-preset="lastYear">Same period last year</button>
+        </div>
+
+        <button type="submit" id="submit" class="primary">Show weather</button>
+        <p id="error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section id="results" hidden>
+        <div class="results-head">
+            <h2 id="results-title"></h2>
+            <p id="results-sub" class="muted"></p>
+        </div>
+
+        <div id="summary" class="cards"></div>
+
+        <div class="panel chart-panel">
+            <canvas id="chart" height="320"></canvas>
+        </div>
+
+        <div class="panel table-panel">
+            <table>
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Conditions</th>
+                    <th class="num">High</th>
+                    <th class="num">Low</th>
+                    <th class="num hide-sm">Feels like</th>
+                    <th class="num">Precip.</th>
+                    <th class="num hide-sm">Wind</th>
+                    <th class="hide-sm">Sun</th>
+                </tr>
+                </thead>
+                <tbody id="days"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="empty" class="empty">
+        <p>Pick a location and a time frame — anything from 1940 up to two weeks ahead.</p>
+    </section>
+</main>
+
+<footer class="muted">
+    Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>
+</footer>
+</body>
+</html>
